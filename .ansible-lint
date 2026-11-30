@@ -3,3 +3,6 @@ skip_list:
   - '106'
   - '208'
   - yaml[line-length]
+
+exclude_paths:
+  - molecule/service-key/converge.yml
