@@ -12,7 +12,9 @@
   ansible.posix.selinux:
     policy: targeted
     state: permissive
-  when: ansible_selinux != False and ansible_selinux.status == "enabled"  # noqa literal-compare
+  when:
+    - ansible_facts["selinux"] != false  # noqa literal-compare
+    - ansible_facts["selinux"]["status"] == "enabled"
 
 - name: Manage users
   ansible.builtin.include_tasks: manage-users.yml
@@ -41,8 +43,8 @@
     state: started
     enabled: true
   when:
-    - ansible_service_mgr == "systemd"
-    - ansible_virtualization_type != "docker"
+    - ansible_facts["service_mgr"] == "systemd"
+    - ansible_facts["virtualization_type"] != "docker"
 
 - name: Make sure fail2ban is enabled
   ansible.builtin.service:
@@ -50,8 +52,8 @@
     state: started
     enabled: true
   when:
-    - ansible_service_mgr == "systemd"
-    - ansible_virtualization_type != "docker"
+    - ansible_facts["service_mgr"] == "systemd"
+    - ansible_facts["virtualization_type"] != "docker"
 
 - name: Allow ssh on non-standard port
   ansible.posix.firewalld:

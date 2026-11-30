@@ -10,10 +10,10 @@
           - openssh-clients
           - openssl-libs
         state: present
-        update_cache: yes
+        update_cache: true
       become: true
-    - name: start the sshd
-      service:
+    - name: Start the sshd
+      ansible.builtin.service:
         name: sshd
         state: started
   roles:
